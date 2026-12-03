@@ -226,6 +226,7 @@ private fun VoiceRecordingScreen(s: AppState, owner: String) {
     var stageLabel by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
     var labels by remember { mutableStateOf(s.vault.read("lite-labels-$owner") == "on") }
+    var speechMic by remember { mutableStateOf(MicMode.isSpeech(s.vault.read(MicMode.VAULT_KEY))) }
     var pendingFiles by remember { mutableStateOf(emptyList<File>()) }
     var selectedName by remember { mutableStateOf<String?>(null) }
     val pending = pendingFiles.firstOrNull { it.name == selectedName } ?: pendingFiles.firstOrNull()
@@ -390,6 +391,13 @@ private fun VoiceRecordingScreen(s: AppState, owner: String) {
                     Text("Adds speaker numbers when available. The numbers can change between sections.", style = MaterialTheme.typography.bodySmall)
                 }
                 Switch(checked = labels, onCheckedChange = { labels = it; s.vault.write("lite-labels-$owner", if (it) "on" else "off") }, enabled = !working)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Speech microphone", style = MaterialTheme.typography.titleSmall)
+                    Text("Try this if the other person sounds quiet. Test with a short recording first. It applies to the next recording.", style = MaterialTheme.typography.bodySmall)
+                }
+                Switch(checked = speechMic, onCheckedChange = { speechMic = it; s.vault.write(MicMode.VAULT_KEY, if (it) MicMode.SPEECH else "normal") }, enabled = !working)
             }
         }
 

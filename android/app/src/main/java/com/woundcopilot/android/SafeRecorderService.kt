@@ -475,7 +475,13 @@ internal class SafeRecorderService : Service() {
         val rate = CrashSafeBackendImpl.SAMPLE_RATE
         val minBuffer = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         check(minBuffer > 0) { "audio input unavailable" }
-        val record = AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, minBuffer * 4)
+        val micMode = try { Vault(this).read(MicMode.VAULT_KEY) } catch (_: Exception) { null }
+        var record = AudioRecord(MicMode.audioSource(micMode), rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, minBuffer * 4)
+        if (MicMode.isSpeech(micMode) && record.state != AudioRecord.STATE_INITIALIZED) {
+            // This phone refused the speech setting: use the normal microphone so recording still starts.
+            record.release()
+            record = AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, minBuffer * 4)
+        }
         var codec: MediaCodec? = null
         try {
             check(record.state == AudioRecord.STATE_INITIALIZED) { "audio input unavailable" }

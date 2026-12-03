@@ -181,8 +181,8 @@ android {
 androidComponents {
     onVariants(selector().withBuildType("lite")) { variant ->
         variant.outputs.forEach { output ->
-            output.versionCode.set(88)
-            output.versionName.set("1.9.6-lite")
+            output.versionCode.set(89)
+            output.versionName.set("1.9.7-lite")
         }
     }
     onVariants(selector().withBuildType("notes")) { variant ->
