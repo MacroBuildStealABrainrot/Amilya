@@ -34,7 +34,7 @@ def instructions():
         f'Documentation layers: {VERSION}; role={role}; format={report}.',
         (ROOT/'roles'/f'{role.lower()}_v1.md').read_text(encoding='utf-8'),
         (ROOT/'formats'/f'{report}_v1.md').read_text(encoding='utf-8'),
-        (ROOT/'community_nursing_v1.md').read_text(encoding='utf-8') if role in {'NURSE','OTHER_CLINICIAN'} else (ROOT/'clinical_style_v1.md').read_text(encoding='utf-8'),
+        '\n\n'.join((ROOT/name).read_text(encoding='utf-8') for name in ('community_nursing_v1.md','bedside_style_v1.md')) if role in {'NURSE','OTHER_CLINICIAN'} else (ROOT/'clinical_style_v1.md').read_text(encoding='utf-8'),
         (ROOT/'clinical_reasoning_v1.md').read_text(encoding='utf-8'),
         (ROOT/'charting_rules_v1.md').read_text(encoding='utf-8'),
         # Owner-supplied wound wording list: comes after every other rule, so the earlier rules win.

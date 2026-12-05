@@ -16,6 +16,7 @@ def test_role_and_format_are_independent_closed_layers(role,report):
         assert f'role={role}; format={report}' in prompt
         assert 'core_documentation_v3' in prompt
         assert ('community_nursing_v1' in prompt)==(role in {'NURSE','OTHER_CLINICIAN'})
+        assert ('bedside_style_v1' in prompt)==(role in {'NURSE','OTHER_CLINICIAN'})
     finally:layers.selection.reset(token)
 
 def test_untrusted_profession_is_not_system_instruction():
